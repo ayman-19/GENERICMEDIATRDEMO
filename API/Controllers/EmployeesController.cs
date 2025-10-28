@@ -1,4 +1,9 @@
 ﻿using APPLICATION;
+using APPLICATION.Features.Lookup.Create;
+using APPLICATION.Features.Lookup.Delete;
+using APPLICATION.Features.Lookup.Get;
+using APPLICATION.Features.Lookup.Update;
+using APPLICATION.Models.Employees;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,29 +20,26 @@ public class EmployeesController : ControllerBase
         _mediator = mediator;
     }
 
-    [HttpGet]
-    public async Task<IActionResult> GetAll() =>
-        Ok(await _mediator.Send(new GetAllQuery<Employee>()));
+    //[HttpGet]
+    //public async Task<IActionResult> GetAll() =>
+    //    Ok(await _mediator.Send(new GetAllQuery<Employee>()));
 
     [HttpGet("{id}")]
     public async Task<IActionResult> Get(int id) =>
-        Ok(await _mediator.Send(new GetByIdQuery<Employee>(id)));
+        Ok(await _mediator.Send(new GetEntityByIdQuery<Employee, EmployeeModel>(id)));
 
     [HttpPost]
-    public async Task<IActionResult> Create(Employee employee) =>
-        Ok(await _mediator.Send(new CreateCommand<Employee>(employee)));
+    public async Task<IActionResult> Create(EmployeeModel model) =>
+        Ok(await _mediator.Send(new CreateEntityCommand<Employee, EmployeeModel>(model)));
 
     [HttpPut]
-    public async Task<IActionResult> Update(Employee employee)
-    {
-        await _mediator.Send(new UpdateCommand<Employee>(employee));
-        return NoContent();
-    }
+    public async Task<IActionResult> Update(EmployeeModel employee) =>
+        Ok(await _mediator.Send(new UpdateEntityCommand<Employee, EmployeeModel>(employee)));
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
-        await _mediator.Send(new DeleteCommand<Employee>(id));
+        await _mediator.Send(new DeleteEntityByIdCommand<Employee, EmployeeModel>(id));
         return NoContent();
     }
 }

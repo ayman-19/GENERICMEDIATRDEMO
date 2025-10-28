@@ -1,6 +1,8 @@
-﻿namespace APPLICATION;
+﻿using APPLICATION.Abstractions;
 
-public class Employee
+namespace APPLICATION;
+
+public class Employee : IEntityMarker
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;

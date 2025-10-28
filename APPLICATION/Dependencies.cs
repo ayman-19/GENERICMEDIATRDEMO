@@ -14,6 +14,7 @@ public static class Dependencies
             cfg.RegisterGenericHandlers = true;
             cfg.MaxTypesClosing = 100;
         });
+        services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
         services.AddSingleton(typeof(IRepository<>), typeof(Repository<>));
 
         return services;
